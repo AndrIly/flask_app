@@ -1,10 +1,12 @@
 from flask import Flask 
+import os
 
 app = Flask(__name__)
 
 @app.route('/')
 def home():
-	return "Hello from Flask behind Nginx!"
+	message = os.getenv("APP_MESSAGE", "Default message")
+	return message
 
 if __name__ == "__main__":
-	app.run(host="0.0.0.0", port =5000)
+	app.run(host="0.0.0.0", port=int(os.getenv("APP_PORT", 5000)))
