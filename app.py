@@ -6,6 +6,7 @@ app = Flask(__name__)
 @app.route('/')
 def home():
 	message = os.getenv("APP_MESSAGE", "Default message")
+	print("Test deploy")
 	return message
 
 if __name__ == "__main__":
